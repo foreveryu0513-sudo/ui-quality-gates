@@ -1,0 +1,7 @@
+interface:
+  display_name: "UI Quality Gates"
+  short_description: "Cross-project UI, Figma, and frontend quality gates"
+  default_prompt: "Use $ui-quality-gates to create or review this product UI against the cross-project quality gates."
+
+policy:
+  allow_implicit_invocation: true
