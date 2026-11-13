@@ -18,7 +18,7 @@ Use this skill for product UI, Figma screens, prototypes, frontend pages, and UI
 
 ## Three-mode routing
 
-Before the first implementation or Figma write, determine exactly one mode. Evaluate the modes strictly in the order below and stop at the first applicable mode. Do not skip a higher-priority mode because a lower-priority mode would be easier, faster, or more visually interesting. When the available evidence is sufficient, make the determination internally instead of asking the user to select a mode.
+Before the first implementation or Figma write, determine one primary mode for the requested design scope. Apply template constraints only to the parts actually covered by that template; a standard dialog shell does not make its new business content or the whole page a template copy. User-requested exploration of content or composition still inherits applicable standard controls. Evaluate the modes strictly in the order below and stop at the first applicable mode. Do not skip a higher-priority mode because a lower-priority mode would be easier, faster, or more visually interesting. When the available evidence is sufficient, make the determination internally instead of asking the user to select a mode.
 
 ### 1. Template inheritance
 
@@ -26,7 +26,7 @@ Use this mode whenever the user names or supplies a reference page, reference no
 
 - Inspect and reuse the reference node's actual editable structure. Do not redraw it from a screenshot, visual impression, or assistant-invented approximation.
 - Lock parent-child hierarchy, child order, component and instance provenance, dimensions, relative placement, Auto Layout behavior, padding, gap, radius, semantic typography, alignment, fill type and parameters, opacity, blend mode, masks, and clipping.
-- Change only the user-authorized copy, data, product assets, state values, and other explicitly enumerated differences.
+- For replication or narrow repairs, change only the user-authorized differences. For requested design or exploration, include necessary content-slot structure, composition, and content-driven dimensions in `allowed_changes` without seeking approval for routine design choices. Keep unrelated standard component behavior intact.
 - Treat every property not listed in `allowed_changes` as locked.
 - Do not leave this mode for system composition or exploration merely because redesigning seems cleaner or more convenient.
 
@@ -56,12 +56,14 @@ Before writing, record internally the smallest useful contract:
 - `target_nodes`
 - `allowed_changes`
 - `locked_properties`
+- `invariant_scope`: the component parts and behavior covered by the reference
+- `creative_scope`: content and composition open to design under the current request
 
 Do not place this process record on the product canvas or require the user to approve routine implementation choices.
 
-For template inheritance, compare the completed target against the reference. Outside `allowed_changes`, require zero unexpected node additions or deletions and zero unexplained differences in hierarchy, dimensions, relative placement, Auto Layout, component provenance, fills, opacity, blend modes, masks, clipping, radius, alignment, and semantic typography. A screenshot-only resemblance is not sufficient.
+For template inheritance, compare the invariant scope against the reference. Content slots may contain different node types, counts, and content-driven dimensions when the task requires them; check those against the requested outcome and layout quality, not against the reference content tree. Outside `allowed_changes`, require zero unexpected node additions or deletions and zero unexplained differences in hierarchy, dimensions, relative placement, Auto Layout, component provenance, fills, opacity, blend modes, masks, clipping, radius, alignment, and semantic typography. A screenshot-only resemblance is not sufficient.
 
-For system composition, verify that every introduced hierarchy level, component, type role, spacing rule, and interaction has an approved source. For exploration, verify that the draft is isolated and all approved baselines remain untouched. A failed mode-specific check blocks completion reporting.
+For system composition, verify that standard components, type roles, spacing rules, and interaction conventions have an approved source. New task-specific content groupings need a clear information purpose; they need not duplicate an unrelated page hierarchy. For exploration, verify that the draft is isolated and all approved baselines remain untouched. A failed mode-specific check blocks completion reporting.
 
 ## Start gate
 
@@ -92,6 +94,16 @@ Keep the inventories proportional to the task. A narrow edit may use a compact e
 - Do not add cards, labels, colors, controls, decoration, or nested containers merely to make the page feel richer.
 - Resolve inconsistency in shared styles, variables, components, tokens, or layout rules instead of patching isolated nodes.
 
+### Check component invariants without freezing content
+
+- Before writing, distinguish the standard shell and controls from task-specific content. Reuse the actual applicable reference structure; using a library button alone does not establish that a whole dialog follows its template.
+- For sheets and dialogs, compare shell shape, title/close relationship, control placement, touch targets, spacing rules, and content/action regions with the selected reference. Do not impose one project's dimensions or close-button arrangement on every product.
+- Preserve sizing behavior rather than a screenshot's fixed height. A form may replace a list and change overall height while retaining the shell's anchor and control structure.
+- Validate icons against the source aspect ratio, including both container and visible glyph. Use proportional scaling and deliberate layout sizing; let surrounding content reflow rather than stretch or squash the icon. Non-square source assets remain non-square unless the user explicitly requests distortion.
+- Check repeated affected instances as a group, including relevant long-content states. Confirm color, opacity, and alignment after size changes.
+- Report invariant differences, intentional content differences, affected-instance coverage, and rendered evidence proportionally to the task. Skill invocation, successful writes, and library usage are not acceptance evidence by themselves.
+- Stop after the affected scope passes. Do not erase justified design differences or revise unrelated screens to achieve mechanical uniformity.
+
 ### Enforce semantic typography
 
 - Text with the same semantic role must use exactly the same size, weight, line height, color, alignment, and usage parameters.
@@ -121,7 +133,7 @@ Keep the inventories proportional to the task. A narrow edit may use a compact e
 
 ## Figma outputs
 
-For any Figma creation or edit, read [references/figma-structure.md](references/figma-structure.md) before writing. Treat editable Auto Layout structure as a delivery requirement, not optional polish.
+For any Figma creation or edit, read [references/figma-structure.md](references/figma-structure.md) before writing. Treat editable Auto Layout structure as a delivery requirement, not optional polish. Default layout-only groups to zero padding and control separation with parent item spacing (gap), including outer content groups inside screens; preserve internal padding required by approved components. See the reference for scope and exceptions.
 
 ## Delivery gate
 
